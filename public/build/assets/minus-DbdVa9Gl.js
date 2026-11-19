@@ -1,0 +1,1 @@
+import{r as e}from"./wayfinder-D3P2r_u7.js";var t=e(`Minus`,[[`path`,{d:`M5 12h14`,key:`1ays0h`}]]);export{t};

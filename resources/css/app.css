@@ -59,6 +59,16 @@
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-ring: var(--sidebar-ring);
+
+    --color-barkada-forest: #15473b;
+    --color-barkada-on-forest: #f4fff7;
+    --color-barkada-warm: var(--barkada-warm);
+    --color-barkada-income: var(--barkada-income);
+    --color-barkada-pending: var(--barkada-pending);
+    --color-barkada-hero-action: #e5edaa;
+    --color-barkada-hero-action-hover: #f1f6c9;
+    --color-barkada-hero-ink: #1d352a;
+    --color-barkada-hero-muted: #c4dcd0;
 }
 
 :root {
@@ -68,33 +78,36 @@
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
+    --primary: #15473b;
+    --primary-foreground: #f4fff7;
     --secondary: oklch(0.97 0 0);
     --secondary-foreground: oklch(0.205 0 0);
     --muted: oklch(0.97 0 0);
     --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
+    --accent: #e9f2eb;
+    --accent-foreground: #15473b;
     --destructive: oklch(0.577 0.245 27.325);
     --destructive-foreground: oklch(0.577 0.245 27.325);
     --border: oklch(0.922 0 0);
     --input: oklch(0.922 0 0);
-    --ring: oklch(0.87 0 0);
+    --ring: #488275;
     --chart-1: oklch(0.646 0.222 41.116);
     --chart-2: oklch(0.6 0.118 184.704);
     --chart-3: oklch(0.398 0.07 227.392);
     --chart-4: oklch(0.828 0.189 84.429);
     --chart-5: oklch(0.769 0.188 70.08);
     --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
+    --sidebar: #f3f6f1;
     --sidebar-foreground: oklch(0.145 0 0);
     --sidebar-primary: oklch(0.205 0 0);
     --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-accent: #e5eee6;
+    --sidebar-accent-foreground: #15473b;
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.87 0 0);
+    --barkada-warm: #f7f6ee;
+    --barkada-income: #206354;
+    --barkada-pending: #87500e;
 }
 
 .dark {
@@ -104,8 +117,8 @@
     --card-foreground: oklch(0.985 0 0);
     --popover: oklch(0.145 0 0);
     --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.985 0 0);
-    --primary-foreground: oklch(0.205 0 0);
+    --primary: #a1d7bd;
+    --primary-foreground: #123a30;
     --secondary: oklch(0.269 0 0);
     --secondary-foreground: oklch(0.985 0 0);
     --muted: oklch(0.269 0 0);
@@ -130,6 +143,9 @@
     --sidebar-accent-foreground: oklch(0.985 0 0);
     --sidebar-border: oklch(0.269 0 0);
     --sidebar-ring: oklch(0.439 0 0);
+    --barkada-warm: #202922;
+    --barkada-income: #a6d5be;
+    --barkada-pending: #efb675;
 }
 
 @layer base {
@@ -139,5 +155,156 @@
 
     body {
         @apply bg-background text-foreground;
+    }
+}
+
+@layer components {
+    .ride-hero {
+        background:
+            radial-gradient(ellipse at 78% 52%, #245c4a 0%, transparent 59%),
+            linear-gradient(120deg, #102f29, #123d32);
+    }
+
+    .route-illustration-canvas {
+        opacity: 0;
+    }
+
+    .route-illustration[data-route-rendered='true'] .route-illustration-canvas {
+        opacity: 1;
+    }
+
+    .route-illustration[data-route-rendered='true']
+        .route-illustration-fallback {
+        visibility: hidden;
+    }
+
+    .route-illustration-grid {
+        position: absolute;
+        inset: 12% 10% 18%;
+        mask-image: radial-gradient(ellipse, #000, transparent 76%);
+        background-image: radial-gradient(#c7ead2 0.75px, transparent 0.9px);
+        background-size: 15px 15px;
+        opacity: 0.38;
+    }
+
+    .route-illustration-track {
+        position: absolute;
+        inset: 31% 13% 29%;
+        border-right: 3px solid #c1e291;
+        border-bottom: 3px solid #c1e291;
+        border-bottom-right-radius: 4rem;
+        transform: rotate(-13deg);
+    }
+
+    .route-illustration-track-start,
+    .route-illustration-track-end,
+    .route-illustration-track-car {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        border-radius: 999px;
+    }
+
+    .route-illustration-track-start {
+        bottom: -7px;
+        left: -4px;
+        width: 11px;
+        height: 11px;
+        border: 2px solid #173d32;
+        background: #c1e291;
+    }
+
+    .route-illustration-track-end {
+        top: -15px;
+        right: -15px;
+        width: 30px;
+        height: 30px;
+        background: #173d32;
+        color: #f0d388;
+        transform: rotate(13deg);
+    }
+
+    .route-illustration-track-car {
+        bottom: -17px;
+        left: 36%;
+        width: 32px;
+        height: 32px;
+        background: #e5edaa;
+        color: #20392e;
+        transform: rotate(13deg);
+    }
+
+    .ride-shine-border {
+        background-image: radial-gradient(
+            ellipse at center,
+            #d9f6a2,
+            #79ba9f 18%,
+            transparent 52%
+        );
+        background-size: 290% 290%;
+        mask:
+            linear-gradient(#000 0 0) content-box,
+            linear-gradient(#000 0 0);
+        mask-composite: exclude;
+        padding: 1px;
+        opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .ride-hero-intro {
+            animation: ride-hero-intro 520ms ease-out both;
+        }
+
+        .ride-hero:is(:hover, :focus-within) > .ride-shine-border {
+            animation: ride-border-shine 1.4s ease-out;
+        }
+
+        @supports (animation-timeline: view()) {
+            .ride-scroll-reveal {
+                animation: ride-scroll-reveal linear both;
+                animation-timeline: view();
+                animation-range: entry 0% entry 70%;
+            }
+
+            .ride-scroll-reveal:focus-within {
+                animation: none;
+            }
+        }
+    }
+}
+
+@keyframes ride-hero-intro {
+    from {
+        opacity: 0.7;
+        transform: translateY(7px);
+    }
+}
+
+@keyframes ride-scroll-reveal {
+    from {
+        opacity: 0.7;
+        filter: blur(1.5px);
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        filter: none;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ride-border-shine {
+    from {
+        background-position: 0% 65%;
+    }
+
+    25%,
+    65% {
+        opacity: 0.85;
+    }
+
+    to {
+        background-position: 100% 35%;
     }
 }

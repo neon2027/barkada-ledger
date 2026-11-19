@@ -2,11 +2,13 @@
 
 namespace App\Providers;
 
+use App\Http\Responses\MobileRouteFallback;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Native\Mobile\Edge\Contracts\NativeRouteFallback;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -15,7 +17,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->singleton(NativeRouteFallback::class, MobileRouteFallback::class);
     }
 
     /**

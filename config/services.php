@@ -22,6 +22,11 @@ return [
         'key' => env('RESEND_API_KEY'),
     ],
 
+    'barkada' => [
+        'routing_url' => env('BARKADA_ROUTING_URL', 'https://routing.openstreetmap.de/routed-car'),
+        'tile_url' => env('BARKADA_TILE_URL', 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'),
+    ],
+
     'ses' => [
         'key' => env('AWS_ACCESS_KEY_ID'),
         'secret' => env('AWS_SECRET_ACCESS_KEY'),
